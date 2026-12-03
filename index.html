@@ -78,6 +78,39 @@ body{
 .hero h1 .hl{color:var(--saffron)}
 .hero p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:430px;margin:0 auto}
 
+/* invitation */
+.invite{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 2px 8px rgba(20,28,43,.05),0 16px 40px rgba(20,28,43,.07);
+  overflow:hidden;margin-bottom:20px;animation:rise .6s .04s var(--spring) both;
+}
+.invite-top{
+  background:linear-gradient(135deg,var(--saffron),var(--gold));
+  padding:16px 22px;display:flex;align-items:center;gap:11px;
+}
+.invite-top .it-ic{font-size:22px}
+.invite-top h2{font-family:'Fraunces',serif;font-weight:900;font-size:17px;color:#2A1300;line-height:1.2}
+.invite-body{padding:20px 22px}
+.invite-body .salut{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--ink);margin-bottom:10px}
+.invite-body p{font-size:14.5px;line-height:1.65;color:var(--ink-soft);margin-bottom:11px}
+.invite-body p:last-child{margin-bottom:0}
+.invite-body .lead b{color:var(--ink)}
+.invite-body .regards{margin-top:4px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+.invite-body .regards b{color:var(--ink)}
+.invite-body .vip{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--plum-soft);border:1px solid rgba(91,62,142,.2);border-radius:13px;
+  padding:12px 14px;font-size:13.5px;line-height:1.55;color:#3A2860;margin-bottom:11px;
+}
+.invite-body .vip .vip-ic{font-size:17px;flex:0 0 auto}
+.invite-cta{
+  display:flex;gap:9px;align-items:center;margin-top:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--saffron-deep);
+}
+.invite-cta .arr{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
 /* search card */
 .search-card{
   background:var(--card);border:1px solid var(--line);border-radius:22px;
@@ -391,22 +424,33 @@ function renderResults(appts){
 
   /* heading */
   var totalOptions = order.some(function(r){ return groups[r].length>1; });
-  var headTxt, headSub, headIco;
+  var headTxt='', headSub='', headIco='', showHead=false;
   if(nStudents>1){
-    headIco='👨‍👩‍👧'; headTxt='This number is linked to '+nStudents+' students';
+    showHead=true; headIco='👨‍👩‍👧'; headTxt='This number is linked to '+nStudents+' students';
     headSub='Each student\'s meeting is shown separately below.';
   } else if(totalOptions){
-    headIco='📍'; headTxt='Choose your preferred PTM venue';
+    showHead=true; headIco='📍'; headTxt='Choose your preferred PTM venue';
     headSub='You may attend ANY ONE of the venues shown below — whichever is convenient.';
-  } else {
-    headIco='✅'; headTxt='Your PTM is scheduled';
-    headSub='Please note the date, time and venue below.';
   }
-  var head =
+  var invite =
+    '<div class="invite">'+
+      '<div class="invite-top">'+
+        '<span class="it-ic">✉️</span>'+
+        '<h2>Invitation to Parents – Parent-Teacher Meeting (PTM)</h2>'+
+      '</div>'+
+      '<div class="invite-body">'+
+        '<div class="salut">Dear Parent,</div>'+
+        '<p class="lead"><b>Lovely Professional University</b> is organizing a <b>Parent–Teacher Meeting (PTM)</b> as per the schedule given below to discuss your ward\'s academic progress through face-to-face interaction with senior University officials.</p>'+
+        '<p>You are requested to attend the meeting as per the given schedule.</p>'+
+        '<p class="regards">Regards,<br><b>Lovely Professional University</b></p>'+
+      '</div>'+
+    '</div>';
+
+  var head = showHead ?
     '<div class="result-head">'+
       '<span class="rh-ico">'+headIco+'</span>'+
       '<span class="rh-txt">'+headTxt+'<small>'+headSub+'</small></span>'+
-    '</div>';
+    '</div>' : '';
 
   /* a block per student/reg */
   var blocks = order.map(function(reg, gi){
@@ -429,7 +473,7 @@ function renderResults(appts){
     return '<div class="group">'+gh+note+cards+'</div>';
   }).join('');
 
-  $('results').innerHTML = head + blocks;
+  $('results').innerHTML = invite + head + blocks;
 }
 
 function renderNotFound(phone){
